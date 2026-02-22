@@ -1,0 +1,112 @@
+{
+  "topic": {
+    "name": "division",
+    "displayName": "Division",
+    "description": "Learn how to divide items equally and understand division as the opposite of multiplication.",
+    "sortOrder": 4,
+    "iconUrl": "https://images.unsplash.com/photo-1596512402092-7dd003e3ca1e?w=400"
+  },
+  "lessons": [
+    {
+      "title": "Sharing Equally",
+      "description": "Discover what division means by sharing and splitting things fairly into equal groups.",
+      "difficulty": 1,
+      "sortOrder": 1,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "What is Division?",
+          "content": "Division means splitting things up into equal groups or sharing fairly. If you have 12 cookies and want to share them equally among 3 friends, division tells you how many each friend gets!",
+          "example": "12 cookies divided equally among 3 friends = 4 cookies per friend. We write: 12 ÷ 3 = 4",
+          "hint": "Division is about making equal groups. Everyone gets the same amount - that's what makes it fair!"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Sharing Objects",
+          "content": "Use real objects like blocks, counters, or crackers to practice division. Count out your total, then split them into equal groups. Count how many are in each group!",
+          "example": "To solve 10 ÷ 2: Get 10 blocks. Split them into 2 equal groups. Each group has 5 blocks. So 10 ÷ 2 = 5",
+          "hint": "Using objects makes division real and helps you see what's happening. It's easier to understand!"
+        },
+        {
+          "stepNumber": 3,
+          "title": "The ÷ Symbol",
+          "content": "The ÷ symbol is the division sign. It means 'divided by' or 'split equally.' When you see 15 ÷ 3, it means 15 split equally into 3 groups.",
+          "example": "In 15 ÷ 3 = 5, the ÷ symbol means we're splitting 15 into 3 equal groups of 5.",
+          "hint": "Remember: the first number is what you're dividing, and the second number is how many groups to make."
+        },
+        {
+          "stepNumber": 4,
+          "title": "Simple Examples",
+          "content": "Let's practice division with real-life situations. Think about sharing, splitting, or making equal groups. Use objects if you need to!",
+          "example": "6 apples shared among 2 people = 3 apples each. 9 stickers split equally into 3 piles = 3 stickers per pile. 8 toys divided among 4 children = 2 toys each.",
+          "hint": "Start with smaller numbers and objects you can touch. As you practice, division becomes easier!"
+        }
+      ]
+    },
+    {
+      "title": "Division as Reverse Multiplication",
+      "description": "Connect division and multiplication and use times tables to solve division problems quickly.",
+      "difficulty": 2,
+      "sortOrder": 2,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Connection to Multiplication",
+          "content": "Division and multiplication are opposites! If 3 × 4 = 12, then 12 ÷ 4 = 3 and 12 ÷ 3 = 4. When you know multiplication, you know division too!",
+          "example": "6 × 5 = 30, so 30 ÷ 5 = 6 and 30 ÷ 6 = 5. The numbers are the same - just in different order!",
+          "hint": "Division 'undoes' multiplication. If multiplication makes groups bigger, division breaks them back apart."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Using Times Tables Backwards",
+          "content": "You can use times table facts to solve division! If you know 7 × 8 = 56, you automatically know 56 ÷ 8 = 7 and 56 ÷ 7 = 8. Just read your times table backwards!",
+          "example": "From the 4 times table: 4 × 6 = 24. So 24 ÷ 4 = 6 and 24 ÷ 6 = 4.",
+          "hint": "Memorize your times tables, and division problems solve themselves! It's like having multiplication work for both operations."
+        },
+        {
+          "stepNumber": 3,
+          "title": "Fact Families",
+          "content": "Multiplication and division facts go together in families. If 2, 8, and 16 are in a family, then 2 × 8 = 16, 8 × 2 = 16, 16 ÷ 8 = 2, and 16 ÷ 2 = 8!",
+          "example": "The number family with 3, 9, and 27: 3 × 9 = 27, 9 × 3 = 27, 27 ÷ 3 = 9, 27 ÷ 9 = 3",
+          "hint": "Learn fact families to get 4 math facts for the price of knowing one! It's super efficient!"
+        }
+      ]
+    },
+    {
+      "title": "Long Division Basics",
+      "description": "Master the long division process step-by-step using the divide-multiply-subtract-bring down pattern.",
+      "difficulty": 3,
+      "sortOrder": 3,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Setting Up",
+          "content": "Long division has a special setup. Write the number you're dividing inside a division bracket. Write the number you're dividing by outside on the left. Then follow the steps: Divide, Multiply, Subtract, Bring Down!",
+          "example": "For 48 ÷ 4: Put 48 inside the bracket and 4 on the outside. Get ready to do: Divide, Multiply, Subtract, Bring Down.",
+          "hint": "The setup might look strange at first, but it's actually very organized. Practice making the bracket correctly!"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Divide-Multiply-Subtract-Bring Down",
+          "content": "This is the magic pattern! Divide the first digit(s) by your divisor. Multiply the result by the divisor. Subtract to see what's left. Bring down the next digit. Repeat!",
+          "example": "For 48 ÷ 4: Divide (4 goes into 4 once = 1). Multiply (1 × 4 = 4). Subtract (4 - 4 = 0). Bring down the 8. Now 4 goes into 8 twice = 2. Answer: 12",
+          "hint": "Always do the steps in order: Divide, Multiply, Subtract, Bring Down. Don't skip any steps!"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Worked Example",
+          "content": "Let's work through a longer division problem together, step-by-step. Watch how we follow the pattern and keep going until we're done!",
+          "example": "56 ÷ 4: Divide (4 goes into 5 once = 1). Multiply (1 × 4 = 4). Subtract (5 - 4 = 1). Bring down 6 to make 16. Divide (4 goes into 16 four times = 4). Multiply (4 × 4 = 16). Subtract (16 - 16 = 0). Answer: 14",
+          "hint": "Write everything down neatly so you can see each step. If you make a mistake, you can spot it easily!"
+        },
+        {
+          "stepNumber": 4,
+          "title": "Checking Your Work",
+          "content": "Always check your division answer by multiplying! If 48 ÷ 4 = 12, then 12 × 4 should equal 48. If it does, you're correct!",
+          "example": "Problem: 56 ÷ 7 = 8. Check: 8 × 7 = 56. Yes! You got it right!",
+          "hint": "Use multiplication to check division. It's like division checking itself. If the check works, your answer is definitely right!"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "topic": {
+    "name": "multiplication",
+    "displayName": "Multiplication",
+    "description": "Master the concept of multiplication as repeated addition and explore exciting patterns and strategies.",
+    "sortOrder": 3,
+    "iconUrl": "https://images.unsplash.com/photo-1596512402092-7dd003e3ca1e?w=400"
+  },
+  "lessons": [
+    {
+      "title": "What is Multiplication?",
+      "description": "Discover how multiplication is repeated addition and explore different ways to think about groups.",
+      "difficulty": 1,
+      "sortOrder": 1,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Groups of Things",
+          "content": "Multiplication is about making equal groups and finding the total. If you have 3 bags with 4 apples in each bag, multiplication helps you quickly find how many apples you have altogether!",
+          "example": "3 groups of 4 apples = 12 apples total. We write this as: 3 × 4 = 12",
+          "hint": "The first number tells you how many groups. The second number tells you how many are in each group."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Repeated Addition",
+          "content": "Multiplication is really just adding the same number over and over! Instead of adding 4 + 4 + 4, we can use multiplication to say 3 × 4. It's a faster way to find the total!",
+          "example": "4 + 4 + 4 = 12, which is the same as 3 × 4 = 12. Multiplication saves us from writing so much!",
+          "hint": "If you're not sure about a multiplication fact, you can always add it out. 5 × 2 = 2 + 2 + 2 + 2 + 2 = 10"
+        },
+        {
+          "stepNumber": 3,
+          "title": "The × Symbol",
+          "content": "The × symbol is the multiplication sign. It means 'groups of' or 'times.' When you see 2 × 3, you can read it as 'two times three' or 'two groups of three.'",
+          "example": "The × sign in 2 × 3 = 6 means we have 2 groups of 3, which equals 6 total items.",
+          "hint": "Don't confuse × (multiply) with + (add). Multiplication makes bigger numbers faster than addition!"
+        },
+        {
+          "stepNumber": 4,
+          "title": "Skip Counting",
+          "content": "Skip counting is like bouncing by a certain number. To find 4 × 3, skip count by 3s four times: 3, 6, 9, 12. You land on 12, so 4 × 3 = 12!",
+          "example": "Skip count by 2s: 2, 4, 6, 8, 10... This shows 5 × 2 = 10 because we skipped by 2s five times!",
+          "hint": "Skip counting is super helpful for learning multiplication facts. Practice it regularly!"
+        }
+      ]
+    },
+    {
+      "title": "Times Tables (2s, 5s, 10s)",
+      "description": "Learn the easier multiplication tables and discover the cool patterns hidden in them.",
+      "difficulty": 2,
+      "sortOrder": 2,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Counting by 2s",
+          "content": "The 2 times table is made by skip counting by 2s. Start at 2 and keep adding 2: 2, 4, 6, 8, 10, 12... These are your 2 times table facts!",
+          "example": "1 × 2 = 2, 2 × 2 = 4, 3 × 2 = 6, 4 × 2 = 8, 5 × 2 = 10, 6 × 2 = 12",
+          "hint": "All the answers in the 2 times table are even numbers (2, 4, 6, 8, 10...). They always end in 0, 2, 4, 6, or 8!"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Counting by 5s",
+          "content": "The 5 times table is easy to see! Skip count by 5s: 5, 10, 15, 20, 25... Look for the pattern - every answer ends in 0 or 5!",
+          "example": "1 × 5 = 5, 2 × 5 = 10, 3 × 5 = 15, 4 × 5 = 20, 5 × 5 = 25, 6 × 5 = 30",
+          "hint": "The 5 times table alternates: ends in 5, then 0, then 5, then 0. This makes it easy to remember!"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Counting by 10s",
+          "content": "The 10 times table is the easiest! Just add a 0 to the number you're multiplying. 10 × 3 is 3 with a 0, which is 30!",
+          "example": "1 × 10 = 10, 2 × 10 = 20, 3 × 10 = 30, 4 × 10 = 40, 5 × 10 = 50",
+          "hint": "Any number times 10 just gets a 0 added to the end. 7 × 10 = 70, 9 × 10 = 90. Super simple!"
+        },
+        {
+          "stepNumber": 4,
+          "title": "Patterns in Times Tables",
+          "content": "Look for cool patterns! In the 2s table, each answer is 2 more than the last. In the 5s, answers skip by 5. In the 10s, answers skip by 10. Patterns help you remember!",
+          "example": "2s: 2, 4, 6, 8, 10 (add 2 each time). 5s: 5, 10, 15, 20, 25 (add 5 each time). 10s: 10, 20, 30, 40, 50 (add 10 each time)",
+          "hint": "When you see patterns, you don't have to memorize as much. The pattern does the work for you!"
+        }
+      ]
+    },
+    {
+      "title": "Multiplying Bigger Numbers",
+      "description": "Learn strategies to multiply two-digit numbers using breaking apart and organized methods.",
+      "difficulty": 3,
+      "sortOrder": 3,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Breaking Apart Numbers",
+          "content": "When multiplying bigger numbers, break them into smaller, easier parts. For example, break 23 into 20 + 3. Then multiply each part separately and add the results!",
+          "example": "For 23 × 4: Break 23 into 20 + 3. Then: (20 × 4) + (3 × 4) = 80 + 12 = 92",
+          "hint": "Breaking numbers by place value (tens and ones) makes the problem much more manageable!"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Using Arrays",
+          "content": "An array is a grid of rows and columns. Arrays help you visualize multiplication. Draw or imagine rows and columns to make the problem clearer!",
+          "example": "4 × 6 can be shown as 4 rows with 6 dots in each row: that's 24 dots total. So 4 × 6 = 24",
+          "hint": "Arrays work great for any multiplication problem. They turn math into something you can actually see!"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Step-by-Step Method",
+          "content": "Line up your numbers vertically and multiply each digit of the bottom number by each digit of the top number. Start with the ones place, then the tens place. Add your results to get the final answer!",
+          "example": "For 12 × 3: Multiply 3 × 2 = 6 (ones). Multiply 3 × 1 = 3 (tens). Put them together: 36. So 12 × 3 = 36",
+          "hint": "Take your time and keep digits in the right columns. Double-check by breaking the numbers apart and adding!"
+        }
+      ]
+    }
+  ]
+}

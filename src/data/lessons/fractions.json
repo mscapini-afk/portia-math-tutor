@@ -1,0 +1,105 @@
+{
+  "topic": {
+    "name": "fractions",
+    "displayName": "Fractions",
+    "description": "Explore fractions by dividing wholes into equal parts and comparing different fractional amounts.",
+    "sortOrder": 5,
+    "iconUrl": "https://images.unsplash.com/photo-1596512402092-7dd003e3ca1e?w=400"
+  },
+  "lessons": [
+    {
+      "title": "What is a Fraction?",
+      "description": "Learn how fractions represent parts of a whole and understand numerators and denominators.",
+      "difficulty": 1,
+      "sortOrder": 1,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Parts of a Whole",
+          "content": "A fraction is a part of something whole. When you cut a pizza into pieces or divide a chocolate bar into parts, you create fractions! Each piece is a fraction of the whole pizza or chocolate bar.",
+          "example": "If a pizza is cut into 4 equal slices and you eat 1 slice, you ate 1 out of 4 parts. That's 1/4 of the pizza!",
+          "hint": "Fractions are all about dividing something whole into equal parts and then counting how many parts you have."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Numerator and Denominator",
+          "content": "In the fraction 3/4, the number on top (3) is the numerator - it tells you how many parts you have. The number on bottom (4) is the denominator - it tells you how many equal parts the whole is divided into!",
+          "example": "In 3/4: The numerator is 3 (we have 3 parts). The denominator is 4 (the whole is cut into 4 equal parts). Read it as 'three-fourths.'",
+          "hint": "Numerator = parts we have (top). Denominator = total parts (bottom). Remember: D = Down!"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Half, Third, and Quarter",
+          "content": "Let's learn some common fractions! A half (1/2) means dividing something into 2 equal parts. A third (1/3) means 3 equal parts. A quarter (1/4) means 4 equal parts. These are special fractions!",
+          "example": "A candy bar cut in half: 1/2 + 1/2 = the whole. Cut into thirds: 1/3 + 1/3 + 1/3 = the whole. Cut into quarters: 1/4 + 1/4 + 1/4 + 1/4 = the whole!",
+          "hint": "Halves are the easiest (just two pieces). Quarters are on every dollar. Thirds are common in recipes!"
+        },
+        {
+          "stepNumber": 4,
+          "title": "Visual Examples",
+          "content": "Fractions are easy to understand when you can see them! Think of circles divided into slices, rectangles cut into strips, or pizzas divided up. Pictures make fractions real!",
+          "example": "Draw a circle. Color 1/2 red (half colored). Draw a rectangle. Color 2/3 blue (two-thirds colored). Draw a square. Color 3/4 yellow (three-fourths colored).",
+          "hint": "Always divide your shapes into equal parts. If the parts aren't equal, it's not a true fraction!"
+        }
+      ]
+    },
+    {
+      "title": "Comparing Fractions",
+      "description": "Learn how to compare fractions and determine which is bigger or smaller using different strategies.",
+      "difficulty": 2,
+      "sortOrder": 2,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Same Denominator",
+          "content": "When two fractions have the same denominator (bottom number), comparing is easy! Just look at the numerators (top numbers). The bigger numerator means the bigger fraction!",
+          "example": "Compare 2/5 and 4/5: Both have 5 as the denominator. Since 4 is bigger than 2, then 4/5 is bigger than 2/5. So 4/5 > 2/5",
+          "hint": "When the denominators match, ignore the bottom number and just compare the tops. Simple!"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Same Numerator",
+          "content": "When two fractions have the same numerator (top number), look at the denominators. The smaller denominator means the bigger fraction! (More pieces = smaller each piece is.)",
+          "example": "Compare 3/4 and 3/8: Both have 3 on top. But 1/4 pieces are bigger than 1/8 pieces. So 3/4 > 3/8",
+          "hint": "Think of it this way: would you rather have 3 big slices or 3 tiny slices? 3 big slices (smaller denominator) is better!"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Using Pictures to Compare",
+          "content": "Draw or imagine pictures of the fractions. Shade in the parts and see which one looks bigger. Pictures never lie - they show exactly how much of the whole each fraction represents!",
+          "example": "Compare 1/2 and 2/3: Draw two rectangles. Shade 1/2 of the first one and 2/3 of the second one. You can see that 2/3 is bigger!",
+          "hint": "If you're unsure about fractions, always draw a picture. Seeing is believing, and pictures make comparing easy!"
+        }
+      ]
+    },
+    {
+      "title": "Adding Simple Fractions",
+      "description": "Learn to add fractions with the same denominator and practice with visual models.",
+      "difficulty": 3,
+      "sortOrder": 3,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Same Denominator Addition",
+          "content": "Adding fractions with the same denominator is easy! Just add the numerators (top numbers) and keep the same denominator (bottom number). It's like counting pieces!",
+          "example": "1/4 + 2/4 = 3/4. You're adding 1 piece to 2 pieces, giving you 3 pieces total. Both fractions have 4 as the denominator, so the answer does too!",
+          "hint": "The denominator stays the same - you're just counting more pieces of the same size!"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Visual Model",
+          "content": "Draw rectangles or circles divided into equal parts. Shade the first fraction, then shade the second fraction in a different color. Count all the shaded parts to see the answer!",
+          "example": "To add 2/5 + 1/5: Draw a rectangle divided into 5 equal parts. Shade 2 parts one color, then shade 1 more part. Now 3 parts are shaded, so the answer is 3/5!",
+          "hint": "Pictures help you see that you're just combining pieces. When you see it, the math makes perfect sense!"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Practice Examples",
+          "content": "Try adding fractions with the same denominator! Start with easy ones, then work up to trickier problems. Remember: add the tops, keep the bottom the same!",
+          "example": "Try: 1/3 + 1/3 = ? (Answer: 2/3). Try: 2/6 + 3/6 = ? (Answer: 5/6). Try: 1/8 + 5/8 = ? (Answer: 6/8 which simplifies to 3/4).",
+          "hint": "If the answer's numerator equals the denominator, like 4/4 or 5/5, that equals 1 whole! Watch for that pattern!"
+        }
+      ]
+    }
+  ]
+}

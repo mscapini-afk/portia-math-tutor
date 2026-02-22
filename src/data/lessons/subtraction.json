@@ -1,0 +1,112 @@
+{
+  "topic": {
+    "name": "subtraction",
+    "displayName": "Subtraction",
+    "description": "Learn how to subtract numbers and find the difference using practical strategies.",
+    "sortOrder": 2,
+    "iconUrl": "https://images.unsplash.com/photo-1596512402092-7dd003e3ca1e?w=400"
+  },
+  "lessons": [
+    {
+      "title": "Taking Away",
+      "description": "Discover what subtraction means and learn how to take away using objects and counting.",
+      "difficulty": 1,
+      "sortOrder": 1,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "What is Subtraction?",
+          "content": "Subtraction means taking away or removing items from a group. When we subtract, we find how many are left. Think of it like eating some cookies from your plate - you started with a certain number, ate some, and now fewer are left!",
+          "example": "If you have 7 cookies and eat 2, you have 5 left. We write this as: 7 - 2 = 5",
+          "hint": "The - sign means 'take away' or 'subtract.' The = sign shows what's left after we take away."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Counting Back",
+          "content": "Counting back is a great subtraction strategy. Start with the bigger number and count backwards by the smaller number. It's like going down a staircase!",
+          "example": "For 8 - 3, start at 8 and count back: 8... 7, 6, 5. The answer is 5! So 8 - 3 = 5",
+          "hint": "Touch each number as you count back. This helps you keep track and not lose count."
+        },
+        {
+          "stepNumber": 3,
+          "title": "Using Objects",
+          "content": "Sometimes it helps to use real objects like blocks, coins, or counters. Put out the starting number of objects, then take away the number you're subtracting. Count what's left!",
+          "example": "To solve 6 - 2 using objects: Put out 6 blocks, remove 2 blocks, count the ones left: 1, 2, 3, 4. The answer is 4!",
+          "hint": "Using objects is especially helpful when you're just learning. It makes subtraction real and easy to see!"
+        },
+        {
+          "stepNumber": 4,
+          "title": "Practice Problems",
+          "content": "Now let's practice subtraction! Try these problems using your favorite method - counting back or using objects. Remember, it's okay to go slow and be careful!",
+          "example": "Try these: 5 - 1 = ?, 7 - 3 = ?, 6 - 2 = ?, 9 - 4 = ?. Answers: 4, 4, 4, 5",
+          "hint": "Always start with the bigger number and take away from there. If you get stuck, count back on your fingers!"
+        }
+      ]
+    },
+    {
+      "title": "Subtracting Double Digits",
+      "description": "Master subtracting larger numbers using place value and the regrouping technique.",
+      "difficulty": 2,
+      "sortOrder": 2,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Place Value Understanding",
+          "content": "Just like in addition, place value matters in subtraction. Remember that in a two-digit number, the first digit is tens and the second is ones. When we subtract, we work with tens and ones separately.",
+          "example": "In 45 - 23, we have 4 tens and 5 ones minus 2 tens and 3 ones. Think of it as breaking it apart: (40 - 20) + (5 - 3) = 20 + 2 = 22",
+          "hint": "Stack the numbers with tens and ones lined up vertically. This makes it easier to see what you're subtracting."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Subtracting the Ones First",
+          "content": "Start with the ones column (the right side). Subtract the bottom number from the top number. If it's easy, great! If not, you might need to borrow.",
+          "example": "For 36 - 14: Ones column: 6 - 4 = 2. Tens column: 3 - 1 = 2. The answer is 22!",
+          "hint": "Work from right to left: ones first, then tens. This order is really important!"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Borrowing and Regrouping",
+          "content": "Sometimes the ones you're subtracting are bigger than the ones you have. That's when you 'borrow' 1 ten from the tens column, which becomes 10 ones! It's like trading 1 ten for 10 ones.",
+          "example": "For 32 - 17: In ones, 2 is too small to subtract 7 from. Borrow 1 ten: 12 - 7 = 5. In tens, 2 (minus 1) = 1, then 1 - 1 = 0. Answer: 15!",
+          "hint": "When you can't subtract in the ones place, always borrow from the tens. Make the small ones bigger!"
+        },
+        {
+          "stepNumber": 4,
+          "title": "Worked Examples",
+          "content": "Let's work through some problems step-by-step together. Watch how we line up the numbers, subtract the ones, borrow if needed, and then subtract the tens.",
+          "example": "Problem: 43 - 28. Step 1: Line them up. Step 2: Can't do 3 - 8, so borrow: 13 - 8 = 5. Step 3: 3 (minus 1) = 2, then 2 - 2 = 0. Answer: 15!",
+          "hint": "Take your time with borrowing. If it's tricky, practice with smaller numbers first, then work up!"
+        }
+      ]
+    },
+    {
+      "title": "Subtraction and Addition Connection",
+      "description": "Discover how subtraction and addition are related and use this to check your answers.",
+      "difficulty": 2,
+      "sortOrder": 3,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Fact Families",
+          "content": "Addition and subtraction are best friends! They belong to the same 'fact family.' If you know an addition fact, you automatically know a subtraction fact. They're like mirrors of each other!",
+          "example": "3 + 4 = 7 and 7 - 4 = 3 are part of the same family. Also: 4 + 3 = 7 and 7 - 3 = 4. Same numbers, different problems!",
+          "hint": "Learn addition facts well, and subtraction becomes easier because you already know the patterns!"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Checking with Addition",
+          "content": "Here's a super useful trick: you can check your subtraction using addition! If 9 - 3 = 6, then 6 + 3 should equal 9. If it does, you're correct!",
+          "example": "Subtract: 12 - 5 = 7. Check it: 7 + 5 = 12. Yes! Your answer is right!",
+          "hint": "Always check your subtraction this way. If your addition check doesn't work, redo the subtraction problem."
+        },
+        {
+          "stepNumber": 3,
+          "title": "Word Problems",
+          "content": "Use what you know about subtraction and addition to solve real-world problems. Read carefully, decide if you need to add or subtract, and solve step-by-step!",
+          "example": "Maria had 15 books. She gave 6 to her friend. How many does she have left? (15 - 6 = 9 books). Check: 9 + 6 = 15. Correct!",
+          "hint": "Words like 'left,' 'gave away,' or 'lost' mean subtract. Words like 'more' or 'altogether' mean add!"
+        }
+      ]
+    }
+  ]
+}
