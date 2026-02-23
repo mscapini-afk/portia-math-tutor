@@ -99,9 +99,17 @@ export async function getUserProgress(
     .order('completed_at', { ascending: false })
     .limit(10);
 
+  // Get time stats for all user's attempts
+  const { data: allAttempts } = await supabase
+    .from('practice_attempts')
+    .select('time_spent_seconds, practice_session_id, practice_sessions!inner(user_id, topic_id)')
+    .eq('practice_sessions.user_id', userId)
+    .not('time_spent_seconds', 'is', null);
+
   const tp = topicProgress || [];
   const at = allTopics || [];
   const rs = recentSessions || [];
+  const attempts = allAttempts || [];
 
   // Calculate overall stats
   const totalAttempts = tp.reduce((sum, t) => sum + t.total_attempts, 0);
@@ -115,9 +123,37 @@ export async function getUserProgress(
   const bestStreak = tp.reduce((max, t) => Math.max(max, t.best_streak), 0);
   const currentStreak = tp.reduce((max, t) => Math.max(max, t.current_streak), 0);
 
+  // Calculate time stats
+  const totalTime = attempts.reduce((sum, a) => sum + (a.time_spent_seconds || 0), 0);
+  const averageTimePerProblem = attempts.length > 0
+    ? Math.round((totalTime / attempts.length) * 10) / 10
+    : null;
+
+  // Build per-topic time averages
+  const topicTimeMap = new Map<string, { total: number; count: number }>();
+  for (const attempt of attempts) {
+    const sessions = attempt.practice_sessions as unknown as { topic_id: string };
+    const topicId = sessions.topic_id;
+    const existing = topicTimeMap.get(topicId) || { total: 0, count: 0 };
+    existing.total += attempt.time_spent_seconds || 0;
+    existing.count += 1;
+    topicTimeMap.set(topicId, existing);
+  }
+
+  // Build per-session time averages
+  const sessionTimeMap = new Map<string, { total: number; count: number }>();
+  for (const attempt of attempts) {
+    const sessionId = attempt.practice_session_id;
+    const existing = sessionTimeMap.get(sessionId) || { total: 0, count: 0 };
+    existing.total += attempt.time_spent_seconds || 0;
+    existing.count += 1;
+    sessionTimeMap.set(sessionId, existing);
+  }
+
   // Build topics array with progress (including unstarted topics)
   const topics = at.map((topic) => {
     const progress = tp.find((t) => t.topic_id === topic.id);
+    const timeData = topicTimeMap.get(topic.id);
     return {
       id: topic.id,
       name: topic.display_name,
@@ -128,6 +164,9 @@ export async function getUserProgress(
       currentStreak: progress ? progress.current_streak : 0,
       bestStreak: progress ? progress.best_streak : 0,
       lastPracticedAt: progress ? progress.last_practiced_at : null,
+      averageTimePerProblem: timeData
+        ? Math.round((timeData.total / timeData.count) * 10) / 10
+        : null,
     };
   });
 
@@ -139,15 +178,22 @@ export async function getUserProgress(
     accuracy: overallAccuracy,
     streak: currentStreak,
     longestStreak: bestStreak,
+    averageTimePerProblem,
     topics,
-    recentSessions: rs.map((s) => ({
-      id: s.id,
-      topic: s.topics?.display_name || 'Unknown',
-      score: s.score,
-      correctCount: s.correct_count,
-      totalProblems: s.total_problems,
-      completedAt: s.completed_at,
-    })),
+    recentSessions: rs.map((s) => {
+      const sessionTime = sessionTimeMap.get(s.id);
+      return {
+        id: s.id,
+        topic: s.topics?.display_name || 'Unknown',
+        score: s.score,
+        correctCount: s.correct_count,
+        totalProblems: s.total_problems,
+        completedAt: s.completed_at,
+        averageTimePerProblem: sessionTime
+          ? Math.round((sessionTime.total / sessionTime.count) * 10) / 10
+          : null,
+      };
+    }),
     achievements,
   };
 }

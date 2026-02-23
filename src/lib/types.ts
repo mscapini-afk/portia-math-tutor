@@ -41,6 +41,7 @@ export interface PracticeSession {
   user_id: string;
   topic_id: string;
   difficulty: string;
+  problem_format: string;
   started_at: string;
   completed_at: string | null;
   score: number | null;
@@ -76,8 +77,18 @@ export interface TopicProgress {
 
 export interface Problem {
   question: string;
-  answer: number;
+  answer: number | string;
+  answerType: 'number' | 'fraction' | 'multiple-choice';
   topic: string;
+  hint?: string;
+  choices?: string[];
+}
+
+export interface DifficultyRecommendation {
+  currentDifficulty: string;
+  suggestedDifficulty: string;
+  reason: string;
+  shouldChange: boolean;
 }
 
 export interface UserProgress {
@@ -86,6 +97,7 @@ export interface UserProgress {
   accuracy: number;
   streak: number;
   longestStreak: number;
+  averageTimePerProblem: number | null;
   topics: TopicProgressSummary[];
   recentSessions: RecentSession[];
   achievements: string[];
@@ -101,6 +113,7 @@ export interface TopicProgressSummary {
   currentStreak: number;
   bestStreak: number;
   lastPracticedAt: string | null;
+  averageTimePerProblem: number | null;
 }
 
 export interface RecentSession {
@@ -110,4 +123,18 @@ export interface RecentSession {
   correctCount: number;
   totalProblems: number;
   completedAt: string | null;
+  averageTimePerProblem: number | null;
+}
+
+export interface ParentChild {
+  id: string;
+  parent_id: string;
+  child_id: string;
+  created_at: string;
+}
+
+export interface ChildSummary {
+  id: string;
+  displayName: string;
+  progress: UserProgress;
 }

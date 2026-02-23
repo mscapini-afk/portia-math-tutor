@@ -16,7 +16,7 @@ export default async function ProgressPage() {
       <p className="text-gray-600 mb-8">Track your learning journey!</p>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
         <div className="bg-white rounded-xl shadow-sm p-5 text-center">
           <div className="text-3xl font-bold text-purple-600">{progress.overallPercentage}%</div>
           <div className="text-sm text-gray-500 mt-1">Overall Mastery</div>
@@ -32,6 +32,12 @@ export default async function ProgressPage() {
         <div className="bg-white rounded-xl shadow-sm p-5 text-center">
           <div className="text-3xl font-bold text-orange-600">{progress.streak}</div>
           <div className="text-sm text-gray-500 mt-1">Current Streak</div>
+        </div>
+        <div className="bg-white rounded-xl shadow-sm p-5 text-center">
+          <div className="text-3xl font-bold text-indigo-600">
+            {progress.averageTimePerProblem ? `${progress.averageTimePerProblem}s` : '--'}
+          </div>
+          <div className="text-sm text-gray-500 mt-1">Avg Time/Problem</div>
         </div>
       </div>
 
@@ -59,7 +65,10 @@ export default async function ProgressPage() {
                   />
                 </div>
                 <div className="flex justify-between text-xs text-gray-400 mt-1">
-                  <span>{topic.totalAttempts} problems attempted</span>
+                  <span>
+                    {topic.totalAttempts} problems
+                    {topic.averageTimePerProblem ? ` · ${topic.averageTimePerProblem}s avg` : ''}
+                  </span>
                   {topic.lastPracticedAt && (
                     <span>Last: {new Date(topic.lastPracticedAt).toLocaleDateString()}</span>
                   )}
@@ -108,6 +117,9 @@ export default async function ProgressPage() {
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
+                  {session.averageTimePerProblem && (
+                    <span className="text-xs text-gray-400">{session.averageTimePerProblem}s/q</span>
+                  )}
                   <span className="text-sm text-gray-500">
                     {session.correctCount}/{session.totalProblems}
                   </span>

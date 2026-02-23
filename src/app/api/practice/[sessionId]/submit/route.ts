@@ -1,7 +1,21 @@
 import { createClient } from '@/lib/supabase/server';
-import { generate } from '@/lib/services/problemGenerator';
+import { generate, generateMultipleChoice } from '@/lib/services/problemGenerator';
+import { generateWordProblem } from '@/lib/services/wordProblemGenerator';
+import { checkAnswer } from '@/lib/services/answerChecker';
 import { updateProgressAfterSession } from '@/lib/services/progressTracker';
+import { evaluateDifficulty } from '@/lib/services/adaptiveDifficulty';
 import { NextResponse } from 'next/server';
+
+function generateProblem(topicName: string, difficulty: string, format: string) {
+  switch (format) {
+    case 'multiple-choice':
+      return generateMultipleChoice(topicName, difficulty);
+    case 'word':
+      return generateWordProblem(topicName, difficulty);
+    default:
+      return generate(topicName, difficulty);
+  }
+}
 
 // POST /api/practice/[sessionId]/submit — Submit an answer
 export async function POST(
@@ -17,7 +31,7 @@ export async function POST(
   }
 
   const body = await request.json();
-  const { userAnswer, problemText, correctAnswer, timeSpentSeconds } = body;
+  const { userAnswer, problemText, correctAnswer, timeSpentSeconds, hintsUsed } = body;
 
   // Get session
   const { data: session } = await supabase
@@ -35,8 +49,8 @@ export async function POST(
     return NextResponse.json({ error: 'Session already completed' }, { status: 400 });
   }
 
-  // Check answer
-  const isCorrect = parseFloat(userAnswer) === parseFloat(correctAnswer);
+  // Check answer (supports both numeric and fraction comparison)
+  const isCorrect = checkAnswer(String(userAnswer), String(correctAnswer));
 
   // Save attempt
   await supabase.from('practice_attempts').insert({
@@ -45,6 +59,7 @@ export async function POST(
     correct_answer: String(correctAnswer),
     user_answer: String(userAnswer),
     is_correct: isCorrect,
+    hints_used: hintsUsed || 0,
     time_spent_seconds: timeSpentSeconds || null,
   });
 
@@ -80,6 +95,17 @@ export async function POST(
       score,
     });
 
+    // Evaluate adaptive difficulty
+    const { data: sessionAttempts } = await supabase
+      .from('practice_attempts')
+      .select('is_correct')
+      .eq('practice_session_id', sessionId);
+
+    const recommendation = evaluateDifficulty(
+      (sessionAttempts || []).map((a) => ({ is_correct: a.is_correct ?? false })),
+      session.difficulty
+    );
+
     return NextResponse.json({
       isCorrect,
       correctAnswer,
@@ -87,6 +113,7 @@ export async function POST(
       score,
       correctCount: newCorrectCount,
       totalProblems: session.total_problems,
+      difficultyRecommendation: recommendation.shouldChange ? recommendation : null,
     });
   }
 
@@ -96,7 +123,9 @@ export async function POST(
     .update({ correct_count: newCorrectCount })
     .eq('id', sessionId);
 
-  const nextProblem = generate(session.topics?.name || 'addition', session.difficulty);
+  const topicName = session.topics?.name || 'addition';
+  const format = session.problem_format || 'standard';
+  const nextProblem = generateProblem(topicName, session.difficulty, format);
 
   return NextResponse.json({
     isCorrect,

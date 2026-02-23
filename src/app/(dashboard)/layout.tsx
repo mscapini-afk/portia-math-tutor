@@ -9,7 +9,7 @@ async function Navbar() {
   const { data: { user } } = await supabase.auth.getUser();
   const { data: profile } = await supabase
     .from('profiles')
-    .select('display_name')
+    .select('display_name, role')
     .eq('id', user!.id)
     .single();
 
@@ -24,6 +24,12 @@ async function Navbar() {
             <Link href="/lessons" className="text-gray-600 hover:text-purple-700 font-medium">Lessons</Link>
             <Link href="/practice" className="text-gray-600 hover:text-purple-700 font-medium">Practice</Link>
             <Link href="/progress" className="text-gray-600 hover:text-purple-700 font-medium">Progress</Link>
+            {profile?.role === 'PARENT' && (
+              <Link href="/parent" className="text-gray-600 hover:text-purple-700 font-medium">My Children</Link>
+            )}
+            {profile?.role === 'ADMIN' && (
+              <Link href="/admin" className="text-gray-600 hover:text-purple-700 font-medium">Admin</Link>
+            )}
           </div>
         </div>
         <div className="flex items-center gap-4">

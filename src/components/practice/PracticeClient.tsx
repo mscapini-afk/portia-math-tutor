@@ -3,13 +3,14 @@
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import type { Problem } from '@/lib/types';
+import type { Problem, DifficultyRecommendation } from '@/lib/types';
 
 interface PracticeClientProps {
   topics: Array<{ id: string; name: string; display_name: string }>;
 }
 
 type Phase = 'setup' | 'playing' | 'feedback' | 'results';
+type ProblemFormat = 'standard' | 'multiple-choice' | 'word';
 
 export default function PracticeClient({ topics }: PracticeClientProps) {
   const searchParams = useSearchParams();
@@ -18,6 +19,7 @@ export default function PracticeClient({ topics }: PracticeClientProps) {
   const [phase, setPhase] = useState<Phase>('setup');
   const [selectedTopic, setSelectedTopic] = useState(preselectedTopic);
   const [difficulty, setDifficulty] = useState('easy');
+  const [problemFormat, setProblemFormat] = useState<ProblemFormat>('standard');
   const [sessionId, setSessionId] = useState('');
   const [problem, setProblem] = useState<Problem | null>(null);
   const [answer, setAnswer] = useState('');
@@ -29,6 +31,10 @@ export default function PracticeClient({ topics }: PracticeClientProps) {
   const [score, setScore] = useState(0);
   const [loading, setLoading] = useState(false);
   const [startTime, setStartTime] = useState<number>(0);
+  const [showHint, setShowHint] = useState(false);
+  const [hintsUsed, setHintsUsed] = useState(0);
+  const [difficultyRecommendation, setDifficultyRecommendation] = useState<DifficultyRecommendation | null>(null);
+  const [setupRecommendation, setSetupRecommendation] = useState<DifficultyRecommendation | null>(null);
 
   const startSession = async () => {
     if (!selectedTopic) return;
@@ -37,7 +43,7 @@ export default function PracticeClient({ topics }: PracticeClientProps) {
     const res = await fetch('/api/practice', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ topicName: selectedTopic, difficulty, totalProblems: 10 }),
+      body: JSON.stringify({ topicName: selectedTopic, difficulty, totalProblems: 10, problemFormat }),
     });
 
     const data = await res.json();
@@ -46,6 +52,10 @@ export default function PracticeClient({ topics }: PracticeClientProps) {
     setCurrentProblem(1);
     setTotalProblems(data.totalProblems);
     setCorrectCount(0);
+    setHintsUsed(0);
+    setShowHint(false);
+    setDifficultyRecommendation(null);
+    setSetupRecommendation(data.difficultyRecommendation || null);
     setPhase('playing');
     setLoading(false);
     setStartTime(Date.now());
@@ -65,6 +75,7 @@ export default function PracticeClient({ topics }: PracticeClientProps) {
         problemText: problem.question,
         correctAnswer: String(problem.answer),
         timeSpentSeconds: timeSpent,
+        hintsUsed,
       }),
     });
 
@@ -75,6 +86,7 @@ export default function PracticeClient({ topics }: PracticeClientProps) {
 
     if (data.isComplete) {
       setScore(data.score);
+      setDifficultyRecommendation(data.difficultyRecommendation || null);
       setPhase('results');
     } else {
       setPhase('feedback');
@@ -82,6 +94,8 @@ export default function PracticeClient({ topics }: PracticeClientProps) {
         setProblem(data.nextProblem);
         setCurrentProblem(data.currentProblem);
         setAnswer('');
+        setShowHint(false);
+        setHintsUsed(0);
         setPhase('playing');
         setStartTime(Date.now());
       }, 1500);
@@ -90,11 +104,12 @@ export default function PracticeClient({ topics }: PracticeClientProps) {
     setLoading(false);
   };
 
+  // --- Setup Phase ---
   if (phase === 'setup') {
     return (
       <div className="max-w-lg mx-auto">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Practice</h1>
-        <p className="text-gray-600 mb-8">Choose a topic and difficulty to start practicing!</p>
+        <p className="text-gray-600 mb-8">Choose a topic, difficulty, and format to start practicing!</p>
 
         <div className="bg-white rounded-xl shadow-sm p-6 space-y-6">
           <div>
@@ -133,6 +148,37 @@ export default function PracticeClient({ topics }: PracticeClientProps) {
                 </button>
               ))}
             </div>
+            {setupRecommendation && setupRecommendation.suggestedDifficulty !== difficulty && (
+              <button
+                onClick={() => setDifficulty(setupRecommendation.suggestedDifficulty)}
+                className="mt-2 text-sm text-blue-600 hover:underline"
+              >
+                Suggested: {setupRecommendation.suggestedDifficulty} — {setupRecommendation.reason}
+              </button>
+            )}
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Problem Format</label>
+            <div className="flex gap-2">
+              {([
+                { value: 'standard', label: 'Standard' },
+                { value: 'multiple-choice', label: 'Choice' },
+                { value: 'word', label: 'Word' },
+              ] as const).map((f) => (
+                <button
+                  key={f.value}
+                  onClick={() => setProblemFormat(f.value)}
+                  className={`flex-1 py-2 rounded-lg border font-medium transition-all ${
+                    problemFormat === f.value
+                      ? 'border-purple-500 bg-purple-50 text-purple-700'
+                      : 'border-gray-200 hover:border-gray-300'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <button
@@ -147,6 +193,7 @@ export default function PracticeClient({ topics }: PracticeClientProps) {
     );
   }
 
+  // --- Results Phase ---
   if (phase === 'results') {
     return (
       <div className="max-w-lg mx-auto text-center">
@@ -157,6 +204,24 @@ export default function PracticeClient({ topics }: PracticeClientProps) {
           <p className="text-gray-600 mb-6">
             You got {correctCount} out of {totalProblems} problems correct.
           </p>
+
+          {difficultyRecommendation && (
+            <div className="bg-blue-50 p-4 rounded-lg mb-6 text-left">
+              <p className="text-blue-800 font-medium">{difficultyRecommendation.reason}</p>
+              <button
+                onClick={() => {
+                  setDifficulty(difficultyRecommendation.suggestedDifficulty);
+                  setDifficultyRecommendation(null);
+                  setPhase('setup');
+                  setAnswer('');
+                }}
+                className="mt-2 text-blue-600 hover:underline font-medium text-sm"
+              >
+                Switch to {difficultyRecommendation.suggestedDifficulty} difficulty
+              </button>
+            </div>
+          )}
+
           <div className="flex gap-3 justify-center">
             <button
               onClick={() => { setPhase('setup'); setAnswer(''); }}
@@ -173,6 +238,7 @@ export default function PracticeClient({ topics }: PracticeClientProps) {
     );
   }
 
+  // --- Playing / Feedback Phase ---
   return (
     <div className="max-w-lg mx-auto">
       <div className="flex justify-between items-center mb-6">
@@ -198,16 +264,58 @@ export default function PracticeClient({ topics }: PracticeClientProps) {
           </div>
         ) : (
           <>
-            <p className="text-3xl font-bold text-gray-900 mb-8">{problem?.question}</p>
+            <p className={`font-bold text-gray-900 mb-6 ${problem?.answerType === 'multiple-choice' || problemFormat === 'word' ? 'text-xl' : 'text-3xl'}`}>
+              {problem?.question}
+            </p>
+
+            {/* Hint */}
+            {problem?.hint && (
+              <div className="mb-4">
+                {showHint ? (
+                  <div className="bg-amber-50 p-4 rounded-lg text-left">
+                    <p className="text-sm font-medium text-amber-800 mb-1">Hint</p>
+                    <p className="text-amber-700">{problem.hint}</p>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => { setShowHint(true); setHintsUsed((h) => h + 1); }}
+                    className="text-amber-600 hover:text-amber-700 text-sm font-medium"
+                  >
+                    Show Hint
+                  </button>
+                )}
+              </div>
+            )}
+
             <form onSubmit={(e) => { e.preventDefault(); submitAnswer(); }} className="space-y-4">
-              <input
-                type="number"
-                value={answer}
-                onChange={(e) => setAnswer(e.target.value)}
-                className="w-full text-center text-2xl py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:ring-0"
-                placeholder="Your answer"
-                autoFocus
-              />
+              {/* Multiple choice buttons */}
+              {problem?.answerType === 'multiple-choice' && problem.choices ? (
+                <div className="grid grid-cols-2 gap-3">
+                  {problem.choices.map((choice, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setAnswer(choice)}
+                      className={`p-4 text-xl font-medium rounded-lg border-2 transition-all ${
+                        answer === choice
+                          ? 'border-purple-500 bg-purple-50 text-purple-700'
+                          : 'border-gray-200 hover:border-gray-300'
+                      }`}
+                    >
+                      {choice}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <input
+                  type={problem?.answerType === 'fraction' ? 'text' : 'number'}
+                  value={answer}
+                  onChange={(e) => setAnswer(e.target.value)}
+                  className="w-full text-center text-2xl py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:ring-0"
+                  placeholder={problem?.answerType === 'fraction' ? 'e.g. 3/4' : 'Your answer'}
+                  autoFocus
+                />
+              )}
               <button
                 type="submit"
                 disabled={!answer.trim() || loading}

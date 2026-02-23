@@ -1,6 +1,19 @@
 import { createClient } from '@/lib/supabase/server';
-import { generate } from '@/lib/services/problemGenerator';
+import { generate, generateMultipleChoice } from '@/lib/services/problemGenerator';
+import { generateWordProblem } from '@/lib/services/wordProblemGenerator';
+import { evaluateDifficulty } from '@/lib/services/adaptiveDifficulty';
 import { NextResponse } from 'next/server';
+
+function generateProblem(topicName: string, difficulty: string, format: string) {
+  switch (format) {
+    case 'multiple-choice':
+      return generateMultipleChoice(topicName, difficulty);
+    case 'word':
+      return generateWordProblem(topicName, difficulty);
+    default:
+      return generate(topicName, difficulty);
+  }
+}
 
 // POST /api/practice — Start a new practice session
 export async function POST(request: Request) {
@@ -12,7 +25,7 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json();
-  const { topicName, difficulty = 'easy', totalProblems = 10 } = body;
+  const { topicName, difficulty = 'easy', totalProblems = 10, problemFormat = 'standard' } = body;
 
   // Look up topic by name
   const { data: topic } = await supabase
@@ -25,6 +38,21 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Topic not found' }, { status: 404 });
   }
 
+  // Check past performance for difficulty recommendation
+  const { data: pastAttempts } = await supabase
+    .from('practice_attempts')
+    .select('is_correct, practice_sessions!inner(topic_id, user_id)')
+    .eq('practice_sessions.user_id', user.id)
+    .eq('practice_sessions.topic_id', topic.id)
+    .order('attempted_at', { ascending: false })
+    .limit(20);
+
+  const recommendation = evaluateDifficulty(
+    (pastAttempts || []).map((a) => ({ is_correct: a.is_correct ?? false })),
+    difficulty,
+    10
+  );
+
   // Create session
   const { data: session, error } = await supabase
     .from('practice_sessions')
@@ -32,6 +60,7 @@ export async function POST(request: Request) {
       user_id: user.id,
       topic_id: topic.id,
       difficulty,
+      problem_format: problemFormat,
       total_problems: totalProblems,
       correct_count: 0,
     })
@@ -43,12 +72,13 @@ export async function POST(request: Request) {
   }
 
   // Generate first problem
-  const problem = generate(topicName, difficulty);
+  const problem = generateProblem(topicName, difficulty, problemFormat);
 
   return NextResponse.json({
     session,
     problem,
     currentProblem: 1,
     totalProblems,
+    difficultyRecommendation: recommendation.shouldChange ? recommendation : null,
   });
 }
